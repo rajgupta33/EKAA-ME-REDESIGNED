@@ -17,11 +17,11 @@
 /contact-us/      /contact/         301
 /contact-us       /contact/         301
 
-# Sister Verticals (While standalone domains are launching)
-/rise/            /ekaa-family/#rise     301
-/rise             /ekaa-family/#rise     301
-/rejoice/         /ekaa-family/#rejoice  301
-/rejoice          /ekaa-family/#rejoice  301
+# Sister websites
+/rise/            https://www.ekaarise.com/     301
+/rise             https://www.ekaarise.com/     301
+/rejoice/         https://www.ekaarejoice.com/  301
+/rejoice          https://www.ekaarejoice.com/  301
 
 # WordPress / Elementor Junk & Polluted Posts -> 410 Gone
 /rise-2/          /                 410

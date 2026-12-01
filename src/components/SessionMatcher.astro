@@ -68,10 +68,10 @@ const matcherData = RADIANCE_SERVICES.map((s) => ({
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a id="matcher-explore" href="/radiance/tarot-life-coaching/" class="btn btn-terracotta" style="flex:1; min-width:170px;">
+        <a id="matcher-explore" href="/radiance/tarot-life-coaching/" class="btn btn-terracotta" style="flex:1; min-width:min(100%, 170px);">
           Explore Session &rarr;
         </a>
-        <a id="matcher-whatsapp" href={buildWhatsAppUrl('Hi Mehak, I would like to ask about Tarot Life Coaching (Online Video).')} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" style="flex:1; min-width:160px;">
+        <a id="matcher-whatsapp" href={buildWhatsAppUrl('Hi Mehak, I would like to ask about Tarot Life Coaching (Online Video).')} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" style="flex:1; min-width:min(100%, 160px);">
           Ask on WhatsApp
         </a>
       </div>
@@ -80,6 +80,8 @@ const matcherData = RADIANCE_SERVICES.map((s) => ({
 </div>
 
 <style>
+  .matcher-box { scroll-margin-top: 94px; }
+
   .matcher-chip,
   .format-chip {
     background: rgba(246, 246, 246, 0.08);

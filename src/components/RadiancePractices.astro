@@ -1,0 +1,154 @@
+---
+import { RADIANCE_SERVICES } from '../data/services';
+
+const invitations = [
+  { slug: 'tarot-life-coaching', label: 'A decision', title: 'Talk through a decision.', description: 'Bring a question that’s been on your mind. Mehak uses the cards as prompts to explore what you’re feeling, what you’re weighing and which options you want to consider.' },
+  { slug: 'vedic-numerology', label: 'A recurring pattern', title: 'Look at the patterns.', description: 'Mehak uses your name and date of birth to prepare a Lo Shu grid. Together, you’ll look at what the chart brings up about your strengths, habits and current decisions.' },
+  { slug: 'reiki-healing', label: 'A moment to pause', title: 'Make room for quiet.', description: 'Set aside an hour for a guided, restful Reiki session. Start with a brief conversation about how you’re feeling, then settle into quiet time with Mehak’s guidance.' },
+];
+
+const practices = invitations.map(invitation => ({
+  ...invitation,
+  service: RADIANCE_SERVICES.find(service => service.slug === invitation.slug)!,
+}));
+---
+
+<section id="pathways" class="practice-section" aria-labelledby="practice-heading">
+  <div class="container">
+    <header class="practice-heading" data-reveal>
+      <div>
+        <p class="eyebrow">Explore Ekaa Radiance</p>
+        <h2 id="practice-heading">What brings you <em>here?</em></h2>
+      </div>
+      <a class="subtle-link" id="session-matcher" href="/radiance/#session-matcher">Help me choose a session</a>
+    </header>
+
+    <div data-practice-selector>
+      <div class="practice-tabs" role="tablist" aria-label="Choose what you’d like to explore" hidden>
+        {practices.map(practice => (
+          <button type="button" role="tab" id={`tab-${practice.slug}`} aria-controls={`panel-${practice.slug}`}>{practice.label}</button>
+        ))}
+      </div>
+      <div class="practice-panels">
+        {practices.map(practice => (
+          <article class="practice-panel" id={`panel-${practice.slug}`} data-panel>
+            <div class="practice-image">
+              <img src={practice.service.image} width="760" height="540" loading="lazy" alt={practice.service.imageAlt} />
+            </div>
+            <div class="practice-copy">
+              <p class="eyebrow">{practice.service.shortName} · {practice.service.duration}</p>
+              <h3>{practice.title}</h3>
+              <p class="practice-description">{practice.description}</p>
+              <a class="btn btn-primary" href={`/radiance/${practice.slug}/`}>View {practice.service.shortName.toLowerCase()}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <a class="subtle-link all-practices" href="/radiance/">View all seven practices</a>
+  </div>
+</section>
+
+<script>
+  const selector = document.querySelector('[data-practice-selector]');
+  const tablist = selector?.querySelector<HTMLElement>('[role="tablist"]');
+  const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []);
+  const panels = Array.from(selector?.querySelectorAll<HTMLElement>('[data-panel]') ?? []);
+
+  function activate(index: number) {
+    tabs.forEach((tab, position) => {
+      const selected = position === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[position].hidden = !selected;
+    });
+  }
+
+  if (tablist && tabs.length > 0 && tabs.length === panels.length) {
+    panels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      panel.tabIndex = 0;
+    });
+    activate(0);
+    tablist.hidden = false;
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        const last = tabs.length - 1;
+        const destinations: Record<string, number> = {
+          ArrowLeft: (index + last) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: last,
+        };
+        const destination = destinations[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        activate(destination);
+        tabs[destination].focus();
+      });
+    });
+  }
+</script>
+
+<style>
+  .practice-section { background: #faf6f1; padding-block: clamp(64px, 9vw, 135px); scroll-margin-top: 76px; }
+  .practice-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: clamp(24px, 4vw, 46px); }
+  .eyebrow { margin: 0 0 13px; font-size: .78rem; }
+  h2, h3 { margin: 0; color: #322131; font: 500 clamp(3.1rem, 6.1vw, 6.15rem)/.9 var(--font-serif); letter-spacing: -.05em; }
+  h2 em { font-weight: 400; color: #815160; }
+  h3 { font-size: clamp(2.6rem, 4.65vw, 4.8rem); }
+  .subtle-link { display: inline-block; text-decoration: underline; text-underline-offset: .42em; color: #6d4156; font-weight: 600; font-size: .93rem; padding-block: 5px; }
+
+  .practice-tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-block: 1px solid #d9c9ce; }
+  .practice-tabs[hidden], .practice-panel[hidden] { display: none; }
+
+  .practice-tabs button {
+    min-height: 58px;
+    position: relative;
+    padding: 9px 6px;
+    background: transparent;
+    color: #644956;
+    font: 600 .91rem/1.15 var(--font-sans);
+    border: 0;
+    cursor: pointer;
+    transition: background-color .3s, color .3s;
+  }
+
+  .practice-tabs button + button { border-inline-start: 1px solid #d9c9ce; }
+  .practice-tabs button:hover { background: #f0e6e8; }
+  .practice-tabs button:focus-visible { z-index: 1; outline-offset: -4px; }
+  .practice-tabs button[aria-selected="true"] { background: #412a40; color: #fff2ea; }
+
+  .practice-panel { display: grid; grid-template-columns: 1.1fr .9fr; background: #f0e5e1; }
+  .practice-panel:not([role]) + .practice-panel { margin-top: 24px; }
+  .practice-image { overflow: hidden; background: #e8dcd3; }
+  .practice-image img { width: 100%; height: 100%; aspect-ratio: 1.48; object-fit: cover; }
+  .practice-copy { align-self: center; padding: clamp(26px, 4.6vw, 65px); }
+  .practice-description { margin: 17px 0 23px; color: #584653; max-width: 40ch; }
+  .all-practices { margin-top: 22px; }
+
+  [role="tabpanel"]:not([hidden]) img { animation: develop .8s cubic-bezier(.22,1,.36,1) both; }
+  [role="tabpanel"]:not([hidden]) .practice-copy { animation: appear .55s cubic-bezier(.22,1,.36,1) both; }
+
+  @keyframes develop {
+    from { opacity: .35; transform: scale(1.055); }
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+
+  @media (max-width: 740px) {
+    .practice-panel { grid-template-columns: 1fr; }
+    .practice-image img { aspect-ratio: 1.8; }
+    .practice-tabs button { font-size: .84rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [role="tabpanel"]:not([hidden]) img, [role="tabpanel"]:not([hidden]) .practice-copy { animation: none; }
+  }
+</style>

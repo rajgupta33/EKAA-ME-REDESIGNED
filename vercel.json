@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/rise",
+      "destination": "https://www.ekaarise.com/",
+      "permanent": true
+    },
+    {
+      "source": "/rejoice",
+      "destination": "https://www.ekaarejoice.com/",
+      "permanent": true
+    }
+  ]
+}

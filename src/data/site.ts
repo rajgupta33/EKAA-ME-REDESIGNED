@@ -21,7 +21,7 @@ export const EKAA_SITE = {
   siteUrl: 'https://ekaa.me',
   location: 'Dubai, United Arab Emirates',
   serviceArea: 'Dubai In-Person & Online Worldwide',
-  email: 'info@ekaa.me',
+  email: 'mehak@ekaa.me',
   phoneUAE: '+971 56 2046 096',
   phoneUAEHref: 'tel:+971562046096',
   whatsappDigits: '971562046096',
@@ -39,7 +39,7 @@ export const EKAA_SITE = {
       note: 'Featured guest conversation on holistic clarity, spiritual grounding, and the story behind EKAA.',
     },
     hasPortraitPhoto: true,
-    portraitPath: '/images/mehak-portrait.webp',
+    portraitPath: '/images/mehak-marwaha-original.jpeg',
   },
   verticals: {
     radiance: {
@@ -64,13 +64,13 @@ export const EKAA_SITE = {
       tagline: 'Foreign Admissions & Career Counseling',
       summary:
         'Structured career guidance, psychometric profiling, IB/CBSE/UK/US subject selection, and international university admissions mentorship for students and families.',
-      live: false, // <-- Flip to true and add externalUrl once Ekaa Rise launches
-      externalUrl: 'https://ekaa-rise.com',
+      live: true,
+      externalUrl: 'https://www.ekaarise.com',
       internalPath: '/ekaa-family/#rise',
       instagramHandle: '@ekaa_rise',
       instagramUrl: 'https://www.instagram.com/ekaa_rise',
       facebookUrl: 'https://www.facebook.com/share/1HNMGXN3S2/',
-      statusLabel: 'Dedicated Portal Launching Soon',
+      statusLabel: 'Visit the dedicated website',
     } as VerticalConfig,
     rejoice: {
       id: 'rejoice',
@@ -79,12 +79,12 @@ export const EKAA_SITE = {
       tagline: 'Curated Celebrations & Creative Experiences',
       summary:
         'Thoughtfully designed milestone celebrations, intimate birthday gatherings, corporate team-building experiences, and hands-on art and terrarium workshops.',
-      live: false, // <-- Flip to true and add externalUrl once Ekaa Rejoice launches
-      externalUrl: 'https://ekaa-rejoice.com',
+      live: true,
+      externalUrl: 'https://www.ekaarejoice.com',
       internalPath: '/ekaa-family/#rejoice',
       instagramHandle: '@ekaa_rejoice',
       instagramUrl: 'https://www.instagram.com/ekaa_rejoice',
-      statusLabel: 'Dedicated Portal Launching Soon',
+      statusLabel: 'Visit the dedicated website',
     } as VerticalConfig,
   },
   nav: [

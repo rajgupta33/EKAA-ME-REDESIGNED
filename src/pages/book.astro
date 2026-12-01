@@ -60,22 +60,20 @@ const schemas = [
             </div>
 
             <div>
-              <label style="display:block; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); margin-bottom:6px;">
-                2. Session Format
-              </label>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <label class="format-radio active">
-                  <input type="radio" name="format" value="Online Video" checked style="display:none;" />
+              <div id="booking-format-label" class="format-label">2. Session Format</div>
+              <div class="booking-fields format-options" role="radiogroup" aria-labelledby="booking-format-label">
+                <label class="format-radio">
+                  <input type="radio" name="format" value="Online Video" checked />
                   <span>Online Video (Global)</span>
                 </label>
                 <label class="format-radio">
-                  <input type="radio" name="format" value="Dubai In-Person" style="display:none;" />
+                  <input type="radio" name="format" value="Dubai In-Person" />
                   <span>Dubai In-Person</span>
                 </label>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="booking-fields">
               <div>
                 <label for="book-name" style="display:block; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); margin-bottom:6px;">
                   Your Name
@@ -90,7 +88,7 @@ const schemas = [
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="booking-fields">
               <div>
                 <label for="book-day" style="display:block; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--plum); margin-bottom:6px;">
                   Preferred Day / Window
@@ -113,10 +111,10 @@ const schemas = [
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;">
-              <button type="submit" class="btn btn-primary" style="flex:1; min-width:210px;">
+              <button type="submit" class="btn btn-primary" style="flex:1; min-width:min(100%, 210px);">
                 Confirm via WhatsApp Concierge &rarr;
               </button>
-              <a id="book-mailto" href={`mailto:${EKAA_SITE.email}`} class="btn btn-soft" style="flex:1; min-width:170px;">
+              <a id="book-mailto" href={`mailto:${EKAA_SITE.email}`} class="btn btn-soft" style="flex:1; min-width:min(100%, 170px);">
                 Send via Email
               </a>
             </div>
@@ -170,7 +168,7 @@ const schemas = [
     border: 1px solid #cdcdcd;
     background: var(--porcelain);
     font-family: var(--font-sans);
-    font-size: 14.5px;
+    font-size: 1rem;
     color: var(--plum);
     transition: border-color 200ms ease, box-shadow 200ms ease;
   }
@@ -182,7 +180,26 @@ const schemas = [
     background: var(--ivory);
   }
 
+  .booking-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .format-label {
+    margin-bottom: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--plum);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
   .format-radio {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
     border: 1px solid #cdcdcd;
     border-radius: 12px;
     padding: 12px 14px;
@@ -195,10 +212,27 @@ const schemas = [
     transition: all 200ms ease;
   }
 
-  .format-radio.active {
+  .format-radio input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+  }
+
+  .format-radio:has(input:focus-visible) {
+    outline: 2px solid var(--terracotta-deep);
+    outline-offset: 3px;
+  }
+
+  .format-radio:has(input:checked) {
     background: var(--plum);
     color: var(--porcelain);
     border-color: var(--plum);
+  }
+
+  @media (max-width: 460px) {
+    .booking-fields:not(.format-options) { grid-template-columns: 1fr; }
+    .format-radio { padding-inline: 8px; }
   }
 </style>
 
@@ -217,15 +251,6 @@ const schemas = [
     const match = Array.from(selectEl.options).find((o) => o.dataset.slug === serviceParam);
     if (match) selectEl.value = match.value;
   }
-
-  // Format radio styling
-  const radios = document.querySelectorAll('.format-radio');
-  radios.forEach((lbl) => {
-    lbl.addEventListener('click', () => {
-      radios.forEach((r) => r.classList.remove('active'));
-      lbl.classList.add('active');
-    });
-  });
 
   function buildSummaryText() {
     const service = (document.getElementById('book-service') instanceof HTMLSelectElement)

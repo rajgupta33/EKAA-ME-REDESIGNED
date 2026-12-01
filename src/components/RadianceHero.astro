@@ -1,27 +1,128 @@
 ---
-import { ArrowUpRight } from 'lucide-astro';
+import { EKAA_SITE } from '../data/site';
 ---
-<section class="intro" aria-labelledby="radiance-title">
-  <div class="container intro-grid">
-    <div class="intro-copy">
-      <p class="eyebrow">Ekaa Radiance · Dubai &amp; online</p>
-      <h1 id="radiance-title">A little space<br />for <em>clarity.</em></h1>
-      <p class="lead">Explore a question, settle your thoughts or make time for reflection in a private session with Mehak Marwaha.</p>
-      <div class="actions"><a class="btn book" href="/book/">Book a session <ArrowUpRight size={16}/></a><a href="#pathways" class="explore">Explore the practices ↓</a></div>
+
+<section class="opening" aria-labelledby="radiance-title" data-scroll-scene>
+  <div class="portrait-scene">
+    <img src={EKAA_SITE.founder.portraitPath} alt="Mehak Marwaha" width="832" height="1042" fetchpriority="high" />
+  </div>
+  <div class="container opening-inner">
+    <div class="opening-copy">
+      <p class="eyebrow entrance">Ekaa Radiance with Mehak Marwaha</p>
+      <h1 id="radiance-title"><span class="title-line"><span>A little space</span></span><span class="title-line"><em>for clarity.</em></span></h1>
+      <p class="lead entrance">Private tarot, Vedic numerology and Reiki sessions with Mehak in Dubai and online.</p>
+      <div class="opening-actions entrance">
+        <a class="btn gold-button" href="/book/">Book a private session</a>
+        <a class="cover-link" href="#pathways">Explore the practices</a>
+      </div>
     </div>
-    <img class="lotus" src="/images/lotus-still-life.webp" srcset="/images/lotus-still-life-small.webp 680w, /images/lotus-still-life.webp 1536w" sizes="(max-width: 720px) 100vw, 56vw" width="1536" height="1024" fetchpriority="high" alt="A white lotus floating in a dark stone bowl in the morning light" />
+    <a class="portrait-credit entrance" href="/mehak-marwaha/">
+      <span>Meet your practitioner</span>
+      <strong>Mehak Marwaha</strong>
+    </a>
   </div>
 </section>
+
 <style>
-  .intro { border-bottom:1px solid var(--ink); }
-  .intro-grid { display:grid; grid-template-columns: .85fr 1.15fr; align-items:center; gap:clamp(25px,4vw,65px); padding-block:clamp(28px,4vw,62px); }
-  h1 { font:500 clamp(3.8rem,6.5vw,6.8rem)/.94 var(--font-serif); letter-spacing:-.045em; margin:22px 0; }
-  h1 em { font-weight:400; }
-  .lead { max-width:38ch; }
-  .actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:26px; }
-  .book { background:var(--ink); color:white; border:1px solid var(--ink); }
-  .book:hover { color:var(--ink); background:white; }
-  .explore { font-size:14px; border-bottom:1px solid; }
-  .lotus { width:100%; height:auto; aspect-ratio:1.12; object-fit:cover; }
-  @media(max-width:720px){.intro-grid{grid-template-columns:1fr;gap:26px}.lotus{aspect-ratio:1.65}.intro-copy{padding-top:12px}h1{margin-block:15px}}
+  .opening {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: #fcf5ee;
+    background: radial-gradient(ellipse at 53% 0%, #472d47, transparent 58%), #1c1420;
+  }
+
+  .opening-inner {
+    position: relative;
+    min-height: clamp(610px, 86svh, 920px);
+    max-width: 1370px;
+    display: grid;
+    align-items: center;
+    padding-block: 84px 114px;
+  }
+
+  .portrait-scene {
+    position: absolute;
+    inset: 0 0 0 45%;
+    overflow: hidden;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+    animation: unveil 1.25s cubic-bezier(.25,.7,.25,1) both;
+  }
+
+  .portrait-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 34%;
+  }
+
+  .portrait-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #1c1420 1%, transparent 47%);
+  }
+
+  .opening-copy { position: relative; width: min(59%, 740px); }
+  .eyebrow { margin: 0 0 24px; color: #e6c2b1; font-size: .8rem; letter-spacing: .14em; }
+
+  h1 {
+    margin: 0;
+    font: 500 clamp(5rem, 9.4vw, 9.4rem)/.85 var(--font-serif);
+    letter-spacing: -.065em;
+  }
+
+  .title-line { display: block; overflow: hidden; padding: .05em .15em .15em .02em; margin: -.05em -.15em -.15em -.02em; }
+  .title-line > * { display: block; animation: rise-in 1.05s cubic-bezier(.22,1,.36,1) both; }
+  .title-line em { color: #ecc3af; font-weight: 400; animation-delay: 120ms; }
+
+  .lead { margin: 28px 0 0; max-width: 33ch; color: #eee5e9; }
+  .entrance { animation: fade-up .8s cubic-bezier(.22,1,.36,1) both; }
+  .lead { animation-delay: 240ms; }
+  .opening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 30px; animation-delay: 350ms; }
+
+  .gold-button { background: #ecc6ac; color: #281b2b; border: 1px solid #ecc6ac; }
+  .gold-button:hover { background: #ffe0c8; transform: translateY(-2px); }
+  .cover-link { text-underline-offset: .45em; text-decoration: underline; font-size: .92rem; padding-block: 5px; }
+
+  .portrait-credit {
+    position: absolute;
+    right: clamp(24px, 4vw, 62px);
+    bottom: 34px;
+    padding-inline-start: 17px;
+    border-inline-start: 1px solid #e0b69f;
+    color: #fff6ec;
+    animation-delay: 500ms;
+  }
+
+  .portrait-credit span { display: block; font-size: .78rem; color: #eed5c9; }
+  .portrait-credit strong { display: block; font: 500 2.05rem/1.1 var(--font-serif); }
+  .portrait-credit:hover strong { text-decoration: underline; text-underline-offset: .12em; }
+
+  @keyframes unveil { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes rise-in { from { transform: translateY(120%); } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(15px); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-scene img { transform: translateY(var(--scene-shift, 0%)) scale(1.06); }
+  }
+
+  @media (max-width: 830px) {
+    .opening-inner { min-height: auto; padding-block: clamp(300px, 68vw, 490px) 28px; }
+    .opening-copy { width: 100%; }
+    .portrait-scene { inset: 0 0 auto; height: clamp(385px, 85vw, 630px); mask-image: none; }
+    .portrait-scene img { object-position: center 34%; }
+    .portrait-scene::after { background: linear-gradient(0deg, #211725 0%, #211725c9 14%, transparent 60%); }
+    .portrait-credit { position: static; justify-self: start; margin-top: 27px; }
+    .portrait-credit strong { font-size: 1.65rem; }
+    h1 { font-size: clamp(3.88rem, 12vw, 6.7rem); }
+    .eyebrow { margin-bottom: 14px; font-size: .72rem; }
+    .lead { margin-top: 15px; }
+    .opening-actions { margin-top: 21px; gap: 8px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-scene, .title-line > *, .entrance { animation: none; }
+  }
 </style>
